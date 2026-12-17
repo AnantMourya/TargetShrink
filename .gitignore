@@ -6,6 +6,7 @@
 .vercel
 .wrangler
 node_modules/
+dist/
 
 # OS / Python caches
 __pycache__/

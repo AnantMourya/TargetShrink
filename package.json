@@ -1,5 +1,12 @@
 {
   "name": "targetcompress",
-  "version": "1.0.0",
-  "type": "module"
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "lucide-static": "1.93.0",
+    "@fontsource-variable/dm-sans": "5.3.1"
+  }
 }

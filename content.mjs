@@ -1,0 +1,272 @@
+export const tools = [
+  [
+    'image',
+    'tools/image-compressor',
+    'Compress image',
+    'image',
+    'Image',
+    'Shrink a JPG, PNG or WebP to a file size you choose.',
+    'JPEG is a good starting point for photos. Use PNG or WebP for transparent artwork. Check the final dimensions if your form requires a particular width.',
+  ],
+  [
+    'pdf',
+    'tools/pdf-compressor',
+    'Compress PDF',
+    'file-text',
+    'PDF',
+    'Reduce a PDF to a specific KB or MB limit.',
+    'Try keeping selectable text first. For large scans, the smaller image-based copy may fit a tighter limit. Check every page before submitting.',
+  ],
+  [
+    'video',
+    'tools/video-compressor',
+    'Compress video',
+    'video',
+    'Video',
+    'Trim and shrink video clips and GIFs for sharing.',
+    'Trim the start or end before lowering quality. A shorter clip gives the encoder more bytes per second. For a silent recording, turn off audio.',
+  ],
+  [
+    'photo',
+    'photo-for-forms',
+    'Form photo maker',
+    'scan-face',
+    'Image',
+    'Crop a passport photo to exact pixels and a KB range.',
+    'Start with a well-lit photo and set the dimensions from your form. The 350 × 450 px and 20–50 KB defaults are editable. Move the crop so your head and shoulders fit. Check the output against the background and framing rules for your application.',
+  ],
+  [
+    'signature',
+    'signature-maker',
+    'Signature resizer',
+    'signature',
+    'Image',
+    'Crop a scanned signature to the required size.',
+    'Leave a small margin around the longest pen stroke. Set the width, height and size range from the form. Review the dots and ends of the strokes before saving. For a maximum limit only, set the minimum to zero.',
+  ],
+  [
+    'batch',
+    'batch-compress',
+    'Batch compressor',
+    'folder-archive',
+    'Image PDF',
+    'Compress photos and PDFs together and save a ZIP.',
+    'The limit applies to each file individually. Review the status of each result before saving the ZIP. Files above the limit need a larger target or another compression method.',
+  ],
+  [
+    'resize',
+    'resize-image',
+    'Resize image',
+    'scaling',
+    'Image',
+    'Change image dimensions in pixels.',
+    'Keep proportions locked to avoid stretching faces. If your form needs a specific aspect ratio, crop the source first and then resize.',
+  ],
+  [
+    'convert',
+    'tools/image-converter',
+    'Convert image',
+    'repeat-2',
+    'Image',
+    'Switch between JPG, PNG and WebP.',
+    'Transparent areas turn white in JPG. Choose PNG to keep a transparent background or WebP for a smaller image in supported browsers. Animated images export a single frame.',
+  ],
+  [
+    'merge',
+    'merge-pdf',
+    'Merge PDF',
+    'files',
+    'PDF',
+    'Combine PDFs in your preferred order.',
+    'Choose at least two documents. Move each file into reading order using the arrow buttons. All pages from each file stay together.',
+  ],
+  [
+    'split',
+    'split-pdf',
+    'Split PDF',
+    'scissors',
+    'PDF',
+    'Extract individual pages or a range.',
+    'Enter 1, 3-5 to keep the first, third, fourth and fifth pages. Page numbers count from the first page in the file, including any cover.',
+  ],
+  [
+    'pdf-images',
+    'tools/pdf-to-images',
+    'PDF to images',
+    'images',
+    'PDF',
+    'Save each PDF page as a JPG or PNG.',
+    'Use JPG for scanned photos and PNG for line art. A single page downloads as one image. Multiple pages come together in a ZIP file.',
+  ],
+  [
+    'images-pdf',
+    'image-to-pdf',
+    'Images to PDF',
+    'file-image',
+    'PDF',
+    'Arrange photos and scans into one PDF.',
+    'Choose photos in reading order and use the arrows to move pages. Auto orientation fits each photo onto a portrait or landscape A4 page.',
+  ],
+  [
+    'rotate',
+    'tools/rotate-pdf',
+    'Rotate PDF',
+    'rotate-cw',
+    'PDF',
+    'Turn all, odd or even pages in a PDF.',
+    'For double-sided scans with upside-down backs, try rotating even pages by 180°. Check the first two pages of the result.',
+  ],
+  [
+    'watermark',
+    'tools/watermark-pdf',
+    'Watermark PDF',
+    'stamp',
+    'PDF',
+    'Add a diagonal text label to each page.',
+    'Keep your text short and choose a low opacity so readers can still see small print. The text label is visible on each page.',
+  ],
+  [
+    'pdf-word',
+    'pdf-to-word',
+    'PDF to Word',
+    'file-output',
+    'PDF',
+    'Extract selectable text into a DOCX file.',
+    'Select a line of text in the original to check whether it can be extracted. Scans need OCR. Tables, photos and complex layouts do not carry over.',
+  ],
+  [
+    'word-pdf',
+    'word-to-pdf',
+    'Word to PDF',
+    'file-input',
+    'PDF',
+    'Save plain text from a DOCX as a PDF.',
+    'For simple Latin text documents. Pictures and advanced formatting are omitted. For complex layouts or other scripts use the PDF export in your word processor.',
+  ],
+].map(([id, path, name, icon, group, description, tip]) => ({
+  id,
+  path,
+  name,
+  icon,
+  group,
+  description,
+  tip,
+}));
+
+export const targets = {
+  image: {
+    '20KB':
+      'For a small portrait, crop out unused background first. At 20 KB, a busy background takes space away from facial details.',
+    '50KB':
+      'For a 50 KB photo upload, start with the original JPG. If the form also specifies pixels, check the final width and height before submitting.',
+    '100KB':
+      'For a certificate or ID photo, inspect names and fine lines at full size. A high-contrast scan can stay clearer than a photograph with shadows.',
+    '200KB':
+      'For a profile photo, crop to the shape you need first. Compare the downloaded copy with the original around hair and facial features.',
+    '500KB':
+      'For a website photo, resize to the largest width you display. Try WebP if your site accepts it and compare the result on a wide screen.',
+    '1MB':
+      'For a large portfolio image, check whether the original is already under 1,000,000 bytes. Keep the original when it fits to avoid another lossy export.',
+  },
+  pdf: {
+    '50KB':
+      'A 50 KB limit is tight for scanned pages. Extract just the required page first and check fine print in the downloaded PDF.',
+    '100KB':
+      'For a résumé, keep text selectable so a recruiter can search your name. If the file is too large, remove high-resolution photos from the source before exporting again.',
+    '200KB':
+      'A two-page scan has roughly 100 KB per page before PDF overhead. Check both pages for readable dates, stamps and signatures after compression.',
+    '500KB':
+      'For a set of certificates, remove blank scanner backs before compressing. Open the result at 100% and check the smallest document number.',
+    '1MB':
+      'For an application packet, merge the requested pages first. The 1 MB limit applies to the complete document, including cover pages.',
+    '2MB':
+      'For a portfolio PDF, reduce large photographs in the original and export a fresh copy first. Keep selectable text for headings and captions.',
+  },
+  video: {
+    '10MB':
+      'For a 60-second clip, 10 MB leaves about 1.33 Mbps for video and audio before overhead. Trim empty seconds to give motion more detail.',
+    '25MB':
+      'For an email attachment, check the total message limit too. Email encoding can increase the final message size. Choose a lower target when space is tight.',
+    '50MB':
+      'For longer recordings, trim idle sections and preview small on-screen text. A five-minute clip has about 1.33 Mbps to share between sound and picture.',
+  },
+  signature: {
+    '20KB':
+      'Crop the empty space around the signature, leaving a small margin. Check the thinnest pen strokes after compression and compare the dimensions with your form.',
+  },
+};
+
+export const guides = [
+  [
+    'compress-image-to-50kb',
+    'How to compress a photo to 50 KB',
+    'compress-image-to-50kb',
+    'A form can reject a small photo if the image has the wrong dimensions or format. Check all three requirements before you start.',
+    'Start with a clean crop|Use the camera original. Crop away the desk, wall or scanner border. If the form asks for a particular width and height, use the form photo maker to keep the right dimensions.',
+    'Choose the output format|Select JPG for a typical photo and enter 50 KB. TargetCompress uses a maximum of 50,000 bytes. A smaller result is fine unless the form also specifies a minimum.',
+    'Verify the result|Check the download at actual size. If the face is blurry, try a less busy background. If a minimum pixel size was missed, try a tighter crop of the original.',
+  ],
+  [
+    'compress-image-to-100kb',
+    'How to keep scans readable under 100 KB',
+    'compress-image-to-100kb',
+    'Fine text and colored stamps are often the first details to suffer in a compressed scan.',
+    'Prepare the scan|Use even light and straighten the page. Trim the outer border and avoid screenshots of documents inside a viewer.',
+    'Compare two exports|Try JPG at 100 KB for a camera photo and PNG for a small drawing with flat colors. WebP can help when the destination accepts it.',
+    'Check the smallest characters|Zoom in on a date or reference number. If the letters run together, reduce shadows or scan again before changing the target.',
+  ],
+  [
+    'compress-pdf-to-100kb',
+    'How to compress a PDF to 100 KB',
+    'compress-pdf-to-100kb',
+    'First try selecting a sentence in the PDF. A document with a text layer needs different treatment from a scanned picture.',
+    'Keep text when it matters|Choose the text-preserving mode for a résumé. It rewrites the PDF structure and retains the original when it is smaller. A file that already fits can be downloaded directly.',
+    'Manage large scans|Remove unneeded pages with Split PDF. If the result is still too large, choose image-based compression. This flattens pages and can remove searchable text, links and interactive fields.',
+    'Inspect the download|Open the PDF, check the page count and zoom in on any small print. Use Find to search for your name if the recipient needs searchable text. Keep the original for later edits.',
+  ],
+  [
+    'compress-video-to-10mb',
+    'How to fit a video under 10 MB',
+    'compress-video-to-10mb',
+    'A 10 MB budget holds about 80 megabits. Divide by the number of seconds to estimate the bitrate available before audio and container overhead.',
+    'Shorten the clip|For 30 seconds you have about 2.67 Mbps. For two minutes that falls to roughly 0.67 Mbps. Removing an idle opening can make a bigger difference than changing codecs.',
+    'Choose a format|Start with MP4 for broad playback support. Use mute for a silent tutorial. Short looping animations can also be exported as GIFs.',
+    'Test the final file|Play the beginning and end and check the file size. If it is over the limit, trim again or increase the safety margin. Check the current limit shown in the destination app.',
+  ],
+  [
+    'compress-signature',
+    'How to make a clear 20 KB signature',
+    'compress-signature-to-20kb',
+    'A signature needs enough pixels for thin strokes and enough contrast to separate the ink from the paper.',
+    'Crop around the ink|Photograph the paper straight on in soft light. Leave a little space outside the longest stroke and remove the remaining blank paper.',
+    'Check the required shape|Use the pixel dimensions on the form. Keep the proportions locked when resizing. Stretching a signature can change the shapes of the letters.',
+    'Inspect the strokes|Choose JPG for forms that require it. Zoom in on dots, loops and the ends of strokes before submitting. Try a cleaner scan if the result looks broken.',
+  ],
+  [
+    'image-size-vs-file-size',
+    'Image dimensions and file size explained',
+    'resize-image',
+    'A 600 × 600 photo contains 360,000 pixels. Its size in bytes depends on the format, detail and quality settings.',
+    'When to resize|If the form says 300 × 400 pixels, change width and height. Start with a 3 to 4 crop so the picture keeps its proportions.',
+    'When to compress|If the form says 50 KB, reduce the number of bytes. A detailed landscape often needs more data than a plain background at the same resolution.',
+    'When both matter|Enter the pixel dimensions and KB limits together in the form photo maker. If the file cannot fit, try a cleaner original with less background detail.',
+  ],
+  [
+    'compress-image-on-android',
+    'How to compress a photo on Android',
+    'compress-image-to-50kb',
+    'You can prepare a smaller photo in your mobile browser using the device file picker.',
+    'Choose the original|Tap Choose file and select Photos or Files. If your image lives in a cloud library, wait for the device to retrieve it.',
+    'Set the file limit|Enter the maximum shown on the form and select KB or MB. Choose JPG for most photo forms, then compress.',
+    'Find your copy|Tap Download. Open Downloads in your browser or Files app and compare the filename and size before attaching the new copy.',
+  ],
+  [
+    'compress-image-on-iphone',
+    'How to compress a photo on iPhone',
+    'compress-image-to-100kb',
+    'Safari can save a smaller copy of a photo to Files. Keep the original in your photo library.',
+    'Select a photo|Tap Choose file and open Photo Library. If your browser cannot open a HEIC picture, use the sharing options in Photos to export a compatible JPEG first.',
+    'Choose a maximum|Set the KB limit from your form. Check the output format and choose JPG if requested. Keep Safari open until the result appears.',
+    'Locate the download|Open the Downloads list in Safari or the Downloads folder in Files. Long-press the image and choose Get Info to check the file size.',
+  ],
+];

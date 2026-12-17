@@ -1,0 +1,114 @@
+.form-maker #selection {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 5px 0 20px;
+}
+.form-maker #options,
+.form-maker .photo-report {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+}
+.form-maker .crop-stage {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  padding: 12px;
+  min-height: 200px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.form-maker #crop,
+.form-maker .photo-report img {
+  background: repeating-conic-gradient(#e5e8ee 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+  max-width: 100%;
+  max-height: 255px;
+  border-radius: 3px;
+  box-shadow: 0 1px 7px var(--shadow);
+}
+.form-maker #crop {
+  touch-action: none;
+  cursor: grab;
+}
+.form-maker #crop:active {
+  cursor: grabbing;
+}
+.form-maker #zoom {
+  padding: 0;
+  height: 30px;
+  accent-color: var(--blue);
+  cursor: pointer;
+  margin: 0;
+}
+.form-maker #zoomValue,
+.form-maker #center {
+  font-size: 14px;
+  color: var(--blue);
+}
+.form-maker #center,
+.form-maker #reset,
+.form-maker #again,
+.form-maker #new {
+  min-height: 40px;
+}
+.form-maker #options p {
+  font-size: 14px;
+  line-height: 1.4;
+  margin: -4px 0 14px;
+}
+.form-maker #options #moveHelp {
+  margin: 10px 0 12px;
+}
+.form-maker #run {
+  display: flex;
+  width: 100%;
+  margin: 15px 0 4px;
+}
+.form-maker .photo-report {
+  align-items: center;
+  padding: 20px;
+  margin: 18px 0 8px;
+  border-radius: 12px;
+  background: var(--tint);
+}
+.form-maker .photo-report img {
+  justify-self: center;
+}
+.form-maker dl,
+.form-maker dd {
+  margin: 0;
+}
+.form-maker dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.form-maker dd {
+  font-weight: 650;
+}
+.form-maker dd + dt {
+  margin-top: 12px;
+}
+@media (max-width: 690px) {
+  .form-maker #options,
+  .form-maker .photo-report {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .form-maker .crop-stage {
+    min-height: 130px;
+  }
+  .form-maker #crop,
+  .form-maker .photo-report img {
+    max-height: 198px;
+  }
+  .form-maker #options .row {
+    gap: 9px;
+  }
+  .form-maker #run {
+    margin-top: 0;
+  }
+  .form-maker #selection {
+    font-size: 13px;
+  }
+}
