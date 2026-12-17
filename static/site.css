@@ -630,6 +630,7 @@ article li {
   color: var(--muted);
   margin-top: 15px;
 }
+.narrow p a,
 article p a,
 article li a {
   text-decoration: underline;

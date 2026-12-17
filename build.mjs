@@ -190,6 +190,15 @@ function relevantGuides(group, exclude = '') {
         (group.includes('Video') && slug.includes('video'))),
   );
 }
+const toolNotes = {
+  'compress-pdf-to-200kb': `If the result is above 200,000 bytes, use ${link('split-pdf', 'Split PDF')} to remove blank pages. For a scan, try “Smaller, image-based PDF”. That option flattens the document, so stay with “Keep selectable text” if someone needs to search the file.`,
+  'compress-pdf-to-1mb': `Have separate files? Use ${link('merge-pdf', 'Merge PDF')} for one upload or the ${link('batch-compress', 'batch compressor')} for a 1 MB limit per file. Three separate files of 400 KB each already total 1.2 MB before merging.`,
+  'compress-pdf-to-2mb': `For ten pages, 2 MB gives you about 200 KB per page. Check which photos take the most space and replace oversized images in the original. If the upload accepts individual parts, you can ${link('split-pdf', 'split the PDF by page range')}.`,
+  'resize-image': `For example, a 1200 × 900 image becomes 600 × 450 when you halve the width with Lock proportions on. For a specific crop and a KB range, use the ${link('photo-for-forms', 'form photo maker')}.`,
+  'tools/image-converter': `If the converted JPG still exceeds your upload limit, use the ${link('tools/image-compressor', 'image compressor')} and enter the maximum in KB. You can keep the same pixel dimensions.`,
+  'tools/rotate-pdf': `Need to fix one page in the middle? Use ${link('split-pdf', 'Split PDF')} to save the pages before it, the problem page and the pages after it as separate files. Rotate that page, then ${link('merge-pdf', 'merge the three parts')} in order.`,
+  'tools/watermark-pdf': `Check the result on a light page and a dark one. A watermark leaves the original content underneath it. To leave out an entire page, use ${link('split-pdf', 'Split PDF')} before adding your label.`,
+};
 function toolPage(tool, path, name, description, size = '', tip = tool.tip) {
   const compress = Boolean(targets[tool.id]);
   const related = tools.filter(
@@ -203,7 +212,13 @@ function toolPage(tool, path, name, description, size = '', tip = tool.tip) {
       'signature-maker': 'Resize Signature to Exact Pixels and KB',
       'batch-compress': 'Batch Compress Images and PDFs to a Size Limit',
       'compress-pdf-to-100kb': 'Compress PDF to 100KB and Keep Selectable Text',
-      'compress-pdf-to-200kb': 'Compress Scanned PDF to 200KB Online',
+      'compress-pdf-to-200kb': 'Compress PDF to 200KB Online for Forms and Scans',
+      'compress-pdf-to-1mb': 'Compress PDF to 1MB and Check the Final Size',
+      'compress-pdf-to-2mb': 'Reduce a PDF to 2MB for Upload',
+      'resize-image': 'Resize an Image by Width and Height in Pixels',
+      'tools/image-converter': 'Convert Images Between JPG, PNG and WebP',
+      'tools/rotate-pdf': 'Rotate PDF Pages by 90°, 180° or 270°',
+      'tools/watermark-pdf': 'Add a Text Watermark to Every PDF Page',
       'compress-image-to-50kb': 'Compress Photo to 50KB for Online Forms',
     }[path] || (compress && !size ? name + ' to a Target Size in KB or MB' : name + ' Online Free');
   const intro =
@@ -215,21 +230,29 @@ function toolPage(tool, path, name, description, size = '', tip = tool.tip) {
       batch:
         'Set one size limit per file for JPG, PNG, WebP and PDF. Download your results together as a ZIP.',
     }[tool.id] || description;
+  const summary = {
+    'compress-pdf-to-200kb':
+      'Reduce a PDF to 200 KB for an online form. Keep text selectable or compress a scanned copy, then check the exact byte count before you download.',
+    'compress-pdf-to-1mb':
+      'Compress a PDF to 1 MB (1,000,000 bytes) in your browser. Try the text-preserving option first and check the final size of your whole document.',
+    'resize-image':
+      'Set a photo’s width and height in pixels. Lock the proportions to avoid stretching, then save a JPG, PNG or WebP copy.',
+  }[path];
   const body =
     hero({ id: tool.id, heading, description: intro, size }) +
     `<div class="wrap sections narrow">
   <section><h2>${size ? 'How to meet the ' + size + ' limit' : 'Tips for this tool'}</h2>
   ${compress ? `<p>Choose your file, ${size ? 'check the ' + size + ' preset' : 'enter a maximum in KB or MB'} and select Compress. Check the result in bytes before downloading. One KB here is 1,000 bytes.</p>` : ''}
-  <p>${tip}</p>${compress ? sizeLinks(tool.id, path) : ''}</section>
+  <p>${tip}</p>${toolNotes[path] ? `<p>${toolNotes[path]}</p>` : ''}${compress ? sizeLinks(tool.id, path) : ''}</section>
   ${example(path)}
   ${related.length ? `<section><h2>Related tools</h2>${cards(related)}</section>` : ''}
   ${reading(guideLinks)}</div>`;
   page(
     path,
     title,
-    size
+    summary || (size
       ? description + ' ' + tip.split('. ')[0].replace(/\.$/, '') + '.'
-      : intro + ' Free in your browser, with local processing.',
+      : intro + ' Free in your browser, with local processing.'),
     body,
     'WebApplication',
   );
